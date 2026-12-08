@@ -91,6 +91,13 @@ def edit_tov(tovar):
             conn.commit()
             st.rerun() 
 
+uploader = st.file_uploader("Загрузите фото", type=["png", "jpg", "jpeg"])
+
+if "photo" not in st.session_state:
+    st.session_state.photo = None
+
+if uploader is not None:
+    st.session_state.photo = uploader
 
 if "page" not in st.session_state:
     st.session_state.page = "catalog"
@@ -262,7 +269,7 @@ else:
                             st.rerun()
                         if st.button("Редактировать", key=f"edit_{tovar['id']}"):
                             edit_tov(tovar)
-
+    #окно заказов
     elif st.session_state.page == "orders" and has_permissions("view_orders"):
         
         if st.button("Назад к товарам"):
@@ -306,7 +313,7 @@ else:
             st.dataframe(orders_table, use_container_width=True)
         else:
             st.info("Заказов нет")
-
+    #форма добавления заказа
     elif st.session_state.page == "add_order" and has_permissions("edit_orders"):
         st.subheader("Добавление заказа")
 
